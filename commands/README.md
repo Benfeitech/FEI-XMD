@@ -1,10 +1,11 @@
 # Command modules
 
-The public release contains **184 commands across 18 menu sections**.
+The public command library is organised into **19 menu sections**. The General Utilities section adds 15 commands that do not require API keys, third-party accounts, or additional npm packages.
 
 | Menu section | Command names |
 | --- | --- |
 | General | menu, help, ping, alive, owner, support, time, date, version, jid, whoami |
+| General Utilities | age, countdown, unit, timezone, password, uuid, json, base64, dns, textstats, hash, reverse, case, binary, urlparse |
 | AI Chat | ai, ask, gpt, chatgpt, mathgpt, deepseek, translate, summarize, fable5, qwen, deepseek2 |
 | AI Media | flux, pollination, tts, tts2, tts3, tts4, tts5 |
 | News Desk | news, aljazeera, cnn, bbc, guardian, npr, nytimes, foxnews, skynews, dw, punchnews |
@@ -23,7 +24,7 @@ The public release contains **184 commands across 18 menu sections**.
 | Status Tools | statusdraft, statusideas |
 | Owner Tools | runtime |
 
-The Channel menu section, its commands and channel-specific integrations are deliberately absent.
+The General Utilities commands use Node.js built-ins. They do not require API keys or third-party accounts; `.dns` uses the server's configured DNS resolver. The Channel menu section, its commands and channel-specific integrations are deliberately absent.
 
 Public-release exclusions include participant-management actions, group invite reset, live-presence tracking, private group-history collection and summaries, Meta AI participant automation, anti-delete/anti-edit monitoring, read-receipt controls, view-once recovery, automatic status viewing/reacting, fake private-message canvases and owner/session administration. The Chat Privacy command is informational only; Status Tools draft text locally; Owner Tools exposes only a read-only uptime summary. Welcome/goodbye messages are disabled by default and the group greeting settings do not collect chat history.
 
