@@ -68,7 +68,18 @@ test("all selected public commands are loaded without collisions", async () => {
     "angry", "baka", "bleh", "blowkiss", "blush", "bored", "carry", "clap", "confused", "cry", "cuddle", "dance", "facepalm", "feed", "handhold", "handshake", "happy", "highfive",
     "hug", "kabedon", "kiss", "lappillow", "laugh", "lurk", "nod", "nom", "nope", "nya", "pat", "peck", "poke", "pout", "run", "salute", "shake",
     "shocked", "shrug", "sip", "sleep", "smile", "smug", "spin", "stare", "teehee", "think", "thumbsup", "tickle", "wag", "wave", "wink", "yawn", "yeet",
-    "wndwqute", "canvasquote", "lyrics", "privacy", "statusdraft", "statusideas", "runtime",\n    "gpt6", "deepseekflash", "deepseek4", "deepseekv4", "nova", "novaai", "bibleai", "quranai", "fluxpro",\n    "deepseek3", "gemini2", "aidetect", "kick2", "shoot", "slap", "tableflip", "echo", "say", "quoted", "react",\n    "tiktok2", "addmeta", "addai", "addmetaai", "removemeta", "removeai", "removemetaai",\n    "antiedit", "banchecker", "pollres", "unsend", "pin", "unpin", "archive", "unarchive", "unmutechat",\n    "readchat", "unreadchat", "star", "unstar", "forward", "mutechat", "disappear", "block", "unblock",\n    "theme", "bubblecolor", "wallpaper", "themecheck", "vcf", "contactgain", "gitclone", "onlineusers",\n    "roast", "lore", "tldr", "ghost", "top", "tiktokstalk", "ssweb", "bible", "pp",\n    "sendvv", "vvinfo", "ownerinfo", "botinfo", "settings", "setprefix", "mode", "public", "private", "restart",\n    "autoreact", "reactmode", "reactkeys", "anticall", "prvset", "readreceipt",\n    "typing", "recording", "autotype", "online", "alwayson", "autorec", "pres", "status", "statusinfo", "statusmention",\n    "audsticker", "audiosticker", "saudio", "save", "sticker", "groups", "vvt", "viewoncetext", "vvtext", "vn2text", "wcg", "wrg"
+    "wndwqute", "canvasquote", "lyrics", "privacy", "statusdraft", "statusideas", "runtime",
+    "gpt6", "deepseekflash", "deepseek4", "deepseekv4", "nova", "novaai", "bibleai", "quranai", "fluxpro",
+    "deepseek3", "gemini2", "aidetect", "kick2", "shoot", "slap", "tableflip", "echo", "say", "quoted", "react",
+    "tiktok2", "addmeta", "addai", "addmetaai", "removemeta", "removeai", "removemetaai",
+    "antiedit", "banchecker", "pollres", "unsend", "pin", "unpin", "archive", "unarchive", "unmutechat",
+    "readchat", "unreadchat", "star", "unstar", "forward", "mutechat", "disappear", "block", "unblock",
+    "theme", "bubblecolor", "wallpaper", "themecheck", "vcf", "contactgain", "gitclone", "onlineusers",
+    "roast", "lore", "tldr", "ghost", "top", "tiktokstalk", "ssweb", "bible", "pp",
+    "sendvv", "vvinfo", "ownerinfo", "botinfo", "settings", "setprefix", "mode", "public", "private", "restart",
+    "autoreact", "reactmode", "reactkeys", "anticall", "prvset", "readreceipt",
+    "typing", "recording", "autotype", "online", "alwayson", "autorec", "pres", "status", "statusinfo", "statusmention",
+    "audsticker", "audiosticker", "saudio", "save", "sticker", "groups", "vvt", "viewoncetext", "vvtext", "vn2text", "wcg", "wrg"
   ]) {
     assert.ok(lookup.has(name), "missing command " + name);
   }
