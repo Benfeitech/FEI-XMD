@@ -189,7 +189,7 @@ After changing the prefix, restart FEI XMD. With `PREFIX=fei`, for example, use 
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | BOT_NAME | WhatsApp bot display name | FEI XMD |
-| BOT_VERSION | Displayed bot version | 1.0.0 |
+| BOT_VERSION | Displayed bot version | 2.0.1 |
 | PREFIX | Any non-empty command prefix; supports symbols, words and multi-character strings | . |
 | OWNER_NAME | Configured owner/developer name | Benfei Tech |
 | OWNER_NUMBER | The single owner WhatsApp number, digits only | 2349060715145 |

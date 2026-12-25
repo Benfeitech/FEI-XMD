@@ -12,7 +12,7 @@ const channel = Object.freeze({
 
 export default Object.freeze({
   name: String(process.env.BOT_NAME || "FEI XMD").trim() || "FEI XMD",
-  version: String(process.env.BOT_VERSION || "1.0.0").trim() || "1.0.0",
+  version: String(process.env.BOT_VERSION || "2.0.1").trim() || "2.0.1",
   prefix,
   ownerName: String(process.env.OWNER_NAME || "Benfei Tech").trim() || "Benfei Tech",
   ownerNumber,

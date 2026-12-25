@@ -1,6 +1,6 @@
 {
   "name": "fei-xmd",
-  "version": "1.0.0",
+  "version": "2.0.1",
   "private": false,
   "description": "A modular WhatsApp automation bot by Benfei Tech, built with the normal WhiskeySockets Baileys package.",
   "type": "module",
