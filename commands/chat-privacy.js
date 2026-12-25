@@ -74,7 +74,7 @@ export default [
         "• " + prefix + "antidelete on dm  → enable everywhere and set delivery\n\n" +
         "_On/off applies to every private chat and group handled by this linked FEI XMD session._";
       if (!words.length) return ctx.reply(help());
-      const applied = [].filter(command => ["antiedit","banchecker","pollres","unsend","pin","unpin","archive","unarchive","unmutechat","readchat","unreadchat","star","unstar","forward","mutechat","disappear","block","unblock"].includes(command.name));
+      const applied = [];
       for (const word of words) {
         if (word === "on" || word === "off") {
           await ctx.features.setChatSetting("global", "antidel", word === "on");
@@ -315,7 +315,7 @@ export default [
       await ctx.reply("✅ " + action + " request sent for " + chosen.map(numberFromJid).map(n => "@" + n).join(", ") + ".");
     }
   }))
-];
+].filter(command => ["antiedit","banchecker","pollres","unsend","pin","unpin","archive","unarchive","unmutechat","readchat","unreadchat","star","unstar","forward","mutechat","disappear","block","unblock"].includes(command.name));
 
 function normalizeSafe(value) {
   const jid = String(value || "");
