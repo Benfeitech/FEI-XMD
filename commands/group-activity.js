@@ -170,7 +170,7 @@ export default [
       }).filter(p => p.jid && ![normalizeJid(ctx.sock.user?.id), normalizeJid(ctx.sock.user?.lid)].includes(p.jid));
       const ranked = roster.sort((a,b) => a.last-b.last || a.name.localeCompare(b.name)).slice(0,5);
       if (!ranked.length) return sendNoNewsletter(ctx, "👻 I haven't discovered group members yet.");
-      const lines = ["👻 *THE GROUP GHOST WATCH*", "_Five members with the longest recorded silence:_", ""].filter(command => ["roast","lore","tldr","ghost","top"].includes(command.name));
+      const lines = ["👻 *THE GROUP GHOST WATCH*", "_Five members with the longest recorded silence:_", ""];
       for (let i=0;i<ranked.length;i++) {
         const m=ranked[i];
         lines.push((i+1)+". *"+m.name+"* — "+(m.last ? "silent for "+elapsed(Date.now()-m.last) : "no message recorded yet"));
@@ -191,4 +191,4 @@ export default [
       await sendNoNewsletter(ctx, lines.join("\n"));
     })
   }
-];
+].filter(command => ["roast","lore","tldr","ghost","top"].includes(command.name));
