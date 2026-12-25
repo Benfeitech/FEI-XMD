@@ -103,7 +103,7 @@ Examples:
 - `.unit 10 km to mi` — convert measurements.
 - `.timezone Europe/London` — show the time in a time zone.
 - `.password 24` and `.uuid` — generate secure values locally.
-- `.json format {\"name\":\"FEI\"}` and `.base64 encode Hello` — process structured or encoded text.
+- `.json format {"name":"FEI"}` and `.base64 encode Hello` — process structured or encoded text.
 - `.dns example.com` and `.urlparse https://example.com/path` — inspect DNS records or parse a URL.
 - `.textstats`, `.hash`, `.reverse`, `.case` and `.binary` — analyse or transform text.
 
