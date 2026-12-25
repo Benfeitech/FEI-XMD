@@ -221,7 +221,7 @@ export default [
   },
   {
     name: "play2",
-    aliases: ["song"],
+    aliases: ["song", "play", "ytmp3"],
     category: "Downloads",
     description: "Search YouTube and send the matching track as MP3 using Ikyyxd.",
     run: async ctx => {
@@ -243,6 +243,7 @@ export default [
   },
   {
     name: "video",
+    aliases: ["ytdlp"],
     category: "Downloads",
     description: "Download a YouTube video using the FEI API.",
     run: runYouTubeVideo
