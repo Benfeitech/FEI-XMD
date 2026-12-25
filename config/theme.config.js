@@ -10,6 +10,7 @@ export default Object.freeze({
   },
   sections: [
     { key: "General", title: "🏠 ɢᴇɴᴇʀᴀʟ", categories: ["General"] },
+    { key: "Utilities", title: "🧰 ᴜᴛɪʟɪᴛɪᴇs", categories: ["Utilities"] },
     { key: "AI & Chat", title: "🧠 ᴀɪ ᴄʜᴀᴛ", categories: ["AI & Chat"] },
     { key: "AI Media", title: "🎨 ᴀɪ ᴍᴇᴅɪᴀ", categories: ["AI Media"] },
     { key: "News Desk", title: "📰 ɴᴇᴡs ᴅᴇsᴋ", categories: ["News"] },
