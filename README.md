@@ -42,10 +42,10 @@ The official product identity is **FEI XMD WhatsApp Bot | Official Pairing by Be
 
 ## What can FEI XMD do?
 
-FEI XMD groups its **202 public commands into 18 menu sections**. The command menu is designed for WhatsApp conversations and groups, with feature-specific permission checks where an action affects group settings.
+FEI XMD groups its **203 public commands into 18 menu sections**. The command menu is designed for WhatsApp conversations and groups, with feature-specific permission checks where an action affects group settings.
 
 - **AI Chat:** chat with configured AI providers, ask questions, translate text, summarize content and use supported reasoning or writing tools.
-- **AI Media:** generate images from text prompts and convert text to speech using supported providers.
+- **AI Media:** generate images and Sora videos from text prompts, and convert text to speech using supported providers.
 - **News Desk:** retrieve current headlines from configured Nigerian and international news feeds.
 - **Group Tools:** view group information, manage group settings, create or reset invite links, tag members, add/remove/promote/demote participants, leave a group, opt into antilink enforcement and manage member warnings.
 - **Downloads:** request supported public media from services such as Facebook, Instagram, TikTok, X/Twitter and YouTube.
@@ -61,7 +61,7 @@ FEI XMD groups its **202 public commands into 18 menu sections**. The command me
 | --- | --- |
 | General | menu, help, ping, alive, owner, support, time, date, version, jid, whoami |
 | AI Chat | ai, ask, gpt, chatgpt, mathgpt, deepseek, translate, summarize, fable5, qwen, deepseek2 |
-| AI Media | flux, pollination, tts, tts2, tts3, tts4, tts5 |
+| AI Media | sora, flux, pollination, tts, tts2, tts3, tts4, tts5 |
 | News Desk | news, aljazeera, cnn, bbc, guardian, npr, nytimes, foxnews, skynews, dw, punchnews |
 | Group Tools | welcome, goodbye, groupinfo, groupjid, getgcpp, groupcount, groupstats, admins, tagall, link, revoke, kick, add, promote, demote, leave, groupname, groupdesc, close, open, antilink, warn, warnlist |
 | Downloads | aio, fb, twitter, instagram, ytmp4, tiktok, play2, ytsearch, video |
