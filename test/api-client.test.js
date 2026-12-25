@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 import {
   extractApiText,
+  requestNabeesJson,
+  requestExternalJson,
   unicodeBox,
   withPoweredFooter,
   validateHttpsUrl,
@@ -41,4 +43,36 @@ test("sanitizes download filenames", () => {
 
 test("rejects an empty text response", () => {
   assert.throws(() => extractApiText({ data: {} }), /text response/);
+});
+
+
+test("Nabees requests include the default API key and Benfei AI host is allowed", async () => {
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.NABEES_API_KEY;
+  const requestedUrls = [];
+
+  globalThis.fetch = async input => {
+    requestedUrls.push(new URL(input));
+    return new Response(JSON.stringify({ response: "OK" }), {
+      status: 200,
+      headers: { "content-type": "application/json" }
+    });
+  };
+
+  try {
+    delete process.env.NABEES_API_KEY;
+    const payload = await requestNabeesJson("ai/gpt5-luna", { q: "hello" });
+    assert.equal(payload.response, "OK");
+    assert.equal(requestedUrls[0].hostname, "apis.nabeestech.com");
+    assert.equal(requestedUrls[0].pathname, "/api/v1/ai/gpt5-luna");
+    assert.equal(requestedUrls[0].searchParams.get("apikey"), "nabeestech");
+    assert.equal(requestedUrls[0].searchParams.get("q"), "hello");
+
+    await requestExternalJson("https://www.benfeitech.com/api/chat", { prompt: "hello" });
+    assert.equal(requestedUrls[1].hostname, "www.benfeitech.com");
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.NABEES_API_KEY;
+    else process.env.NABEES_API_KEY = originalKey;
+  }
 });

@@ -1,14 +1,11 @@
 import {
-  requestApiJson,
+  requestNabeesJson,
   requestExternalJson,
   safeFileName,
   unicodeBox,
   validateHttpsUrl
 } from "../lib/api-client.js";
 import { searchYouTubeAudio } from "../lib/youtube-play.js";
-
-const AIO_API = "https://apis.nabeestech.com/api/v1/download/aio";
-const AIO_KEY = String(process.env.NABEES_API_KEY || "").trim();
 
 const PLATFORM_HOSTS = Object.freeze({
   fb: ["facebook.com", "fb.com", "fb.watch"],
@@ -114,10 +111,7 @@ async function sendDownloadedMedia(ctx, url, title, item = {}) {
 async function runAio(ctx, sourceUrl, label = "ALL-IN-ONE") {
   await ctx.reply(unicodeBox("📥 " + label + " DOWNLOAD",
     "🔗 Source: " + sourceUrl + "\n\nFetching available media formats...", { footer: false }));
-  const params = { url: sourceUrl };
-  if (AIO_KEY) params.apikey = AIO_KEY;
-
-  const payload = await requestExternalJson(AIO_API, params, 90000);
+  const payload = await requestNabeesJson("download/aio", { url: sourceUrl }, 90000);
   const data = responseData(payload);
   if (payload?.success === false || payload?.status === false || data?.success === false || data?.status === false) {
     throw new Error("The download provider could not process that link.");
@@ -165,14 +159,19 @@ async function runYouTubeSearch(ctx) {
 async function runYouTubeVideo(ctx) {
   const url = requirePlatformUrl(ctx, "YouTube", PLATFORM_HOSTS.ytmp4);
   await ctx.reply("🎬 Preparing the YouTube video download...");
-  const payload = await requestApiJson("ytv", { url }, 90000);
-  const data = payload?.results || payload?.result || payload?.data || {};
-  const downloadUrl = safeMediaUrl(data.downloadUrl || data.download || data.url, "video");
-  if (!downloadUrl) throw new Error("No valid video download URL was returned.");
-  await sendDownloadedMedia(ctx, downloadUrl, data.title || "YouTube video", {
+
+  const payload = await requestNabeesJson("download/ytmp4", { url }, 150000);
+  if (payload?.success !== true) {
+    throw new Error(String(payload?.message || "The video service could not prepare this download."));
+  }
+
+  const downloadUrl = safeMediaUrl(payload?.downloadUrl, "video");
+  if (!downloadUrl) throw new Error("The video service did not return a valid HTTPS download URL.");
+
+  await sendDownloadedMedia(ctx, downloadUrl, payload.title || "YouTube video", {
     type: "video/mp4",
     extension: "mp4",
-    quality: data.quality || "available"
+    quality: payload.quality || payload.format || "MP4"
   });
 }
 
@@ -222,7 +221,7 @@ export default [
   },
   {
     name: "play2",
-    aliases: ["song"],
+    aliases: ["song", "play", "ytmp3"],
     category: "Downloads",
     description: "Search YouTube and send the matching track as MP3 using Ikyyxd.",
     run: async ctx => {
@@ -244,6 +243,7 @@ export default [
   },
   {
     name: "video",
+    aliases: ["ytdlp"],
     category: "Downloads",
     description: "Download a YouTube video using the FEI API.",
     run: runYouTubeVideo
