@@ -38,12 +38,12 @@ const commands = [
       const menu = buildMenu({ commands: ctx.commands, config: ctx.config, theme: ctx.theme });
       if (ctx.config.imageUrl) {
         try {
+          // Keep the artwork and complete menu together in one WhatsApp media message.
           await ctx.send({
             image: { url: ctx.config.imageUrl },
-            caption: "🤖 *FEI XMD — WhatsApp Bot by Benfei Tech*\n" +
-              "Official pairing portal: " + ctx.config.botUrl + "\n" +
-              "⚡ Powered by Benfei Tech"
+            caption: menu
           });
+          return;
         } catch (error) {
           console.warn("FEI XMD menu artwork could not be sent; using the text menu:", error?.message || error);
         }
