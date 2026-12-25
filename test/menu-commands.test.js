@@ -117,6 +117,7 @@ test("all 18 section titles appear in the reference order with no Channel sectio
 
 test("uses the official FEI XMD artwork, pairing portal, newsletter identity and single owner", () => {
   assert.equal(config.name, "FEI XMD");
+  assert.equal(config.version, "2.0.1");
   assert.equal(config.ownerName, "Benfei Tech");
   assert.equal(config.ownerNumber, "2349060715145");
   assert.deepEqual(Array.from(config.ownerNumbers), ["2349060715145"]);
