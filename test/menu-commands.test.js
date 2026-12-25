@@ -34,7 +34,7 @@ test("all selected public commands are loaded without collisions", async () => {
 
   assert.equal(count("General"), 11);
   assert.equal(count("AI & Chat"), 11);
-  assert.equal(count("AI Media"), 7);
+  assert.equal(count("AI Media"), 8);
   assert.equal(count("News"), 11);
   assert.equal(count("Group"), 23);
   assert.equal(count("Downloads"), 9);
@@ -51,12 +51,12 @@ test("all selected public commands are loaded without collisions", async () => {
   assert.equal(count("Chat & Privacy"), 2);
   assert.equal(count("Status"), 8);
   assert.equal(count("Owner"), 1);
-  assert.equal(commands.length, 202);
+  assert.equal(commands.length, 203);
 
   for (const name of [
     "menu", "help", "ping", "alive", "owner", "support", "time", "date", "version", "jid", "whoami",
-    "ai", "ask", "gpt", "chatgpt", "mathgpt", "deepseek", "translate", "summarize", "fable5", "qwen", "deepseek2",
-    "flux", "pollination", "tts", "tts2", "tts3", "tts4", "tts5",
+    "ai", "ask", "gpt", "chatgpt", "mathgpt", "deepseek", "translate", "summarize", "fable5", "qwen", "deepseek2", "wormgpt",
+    "sora", "flux", "pollination", "tts", "tts2", "tts3", "tts4", "tts5",
     "news", "aljazeera", "cnn", "bbc", "guardian", "npr", "nytimes", "foxnews", "skynews", "dw", "punchnews",
     "welcome", "goodbye", "groupinfo", "groupjid", "getgcpp", "groupcount", "groupstats", "admins", "tagall", "link", "groupname", "groupdesc", "close", "open", "revoke", "resetlink", "kick", "remove", "add", "promote", "demote", "leave", "antilink", "warn", "warnlist", "gcstatus", "groupstatus", "gcstatusdm", "dmgcstatus", "autostatus", "autoview", "statusreact", "statusreactmode", "statusreactkeys", "antidelete", "antidel", "vv", "vv2",
     "aio", "fb", "twitter", "instagram", "ytmp4", "tiktok", "play2", "ytsearch", "video",
@@ -114,7 +114,7 @@ test("uses the official FEI XMD artwork, pairing portal, newsletter identity and
   assert.equal(config.botUrl, "https://fei-xmd.benfeilab.com");
 });
 
-test("the menu sends official artwork and still includes the complete text menu", async () => {
+test("the menu sends the artwork and complete command menu in one message", async () => {
   const { commands } = await loadCommands(path.resolve("commands"));
   const menuCommand = commands.find(command => command.name === "menu");
   const sent = [];
@@ -127,11 +127,11 @@ test("the menu sends official artwork and still includes the complete text menu"
   };
 
   await menuCommand.run(ctx);
+  assert.equal(sent.length, 1, "the menu must be a single WhatsApp message");
   assert.equal(sent[0].type, "media");
   assert.equal(sent[0].payload.image.url, config.imageUrl);
-  assert.ok(sent[0].payload.caption.includes(config.botUrl));
-  assert.equal(sent[1].type, "text");
-  assert.ok(sent[1].payload.includes("🏠 ɢᴇɴᴇʀᴀʟ"));
-  assert.ok(sent[1].payload.includes("👑 ᴏᴡɴᴇʀ ᴛᴏᴏʟs"));
-  assert.equal(sent[1].payload.includes("📢 ᴄʜᴀɴɴᴇʟ"), false);
+  assert.ok(sent[0].payload.caption.includes("🏠 ɢᴇɴᴇʀᴀʟ"));
+  assert.ok(sent[0].payload.caption.includes(config.prefix + "ai"));
+  assert.ok(sent[0].payload.caption.includes("👑 ᴏᴡɴᴇʀ ᴛᴏᴏʟs"));
+  assert.equal(sent[0].payload.caption.includes("📢 ᴄʜᴀɴɴᴇʟ"), false);
 });
