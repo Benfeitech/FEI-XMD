@@ -6,6 +6,8 @@ import {
 } from "../lib/api-client.js";
 
 const API = "https://api.omegatech.app/api";
+const NABEES_SORA_API = "https://apis.nabeestech.com/api/v1/ai/sora";
+const NABEES_API_KEY = String(process.env.NABEES_API_KEY || "nabeestech").trim() || "nabeestech";
 const AUDIO_HOSTS = [
   "clideo.com",
   "catbox.moe",
@@ -107,6 +109,43 @@ function createTtsCommand({ name, title, endpoint, params, audioPaths, optionDef
 }
 
 export default [
+  {
+    name: "sora",
+    category: "AI Media",
+    description: "Generate a video from a text prompt using Sora AI.",
+    run: async ctx => {
+      const prompt = input(ctx, "describe the video you want", 1800);
+      await ctx.reply(unicodeBox("🎬 SORA VIDEO GENERATION",
+        "📝 Prompt: " + prompt.slice(0, 900) +
+        "\n\nGenerating your video with AI sound enabled. This may take a little while...",
+        { footer: false }));
+
+      const payload = await requestExternalJson(NABEES_SORA_API, {
+        prompt,
+        aspect_ratio: "auto",
+        ai_sound: "true",
+        apikey: NABEES_API_KEY
+      }, 180000);
+
+      const generatedUrl = valueAt(payload, ["videoUrl", "data.videoUrl", "result.videoUrl", "url"]);
+      if (!generatedUrl) throw new Error("Sora did not return a generated video URL.");
+      const videoUrl = safeHttpsUrl(generatedUrl, ["aritek.app"], "Sora video");
+      const caption = withPoweredFooter(
+        unicodeBox("✅ SORA VIDEO READY", [
+          "📝 Prompt: " + prompt.slice(0, 900),
+          "📐 Aspect ratio: auto",
+          "🔊 AI sound: enabled"
+        ].join("\n"), { footer: false }),
+        1200
+      );
+
+      try {
+        await ctx.send({ video: { url: videoUrl }, mimetype: "video/mp4", caption });
+      } catch {
+        await ctx.send({ text: caption + "\n\n🔗 Video URL:\n" + videoUrl });
+      }
+    }
+  },
   createImageCommand({
     name: "flux",
     title: "🎨 FLUX IMAGE GENERATION",
