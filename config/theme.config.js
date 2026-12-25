@@ -44,17 +44,17 @@ export default Object.freeze({
     {
       key: "Anime Reactions",
       title: "💞 ᴀɴɪᴍᴇ ʀᴇᴀᴄᴛɪᴏɴs",
-      commandNames: ["hug","kabedon","kiss","lappillow","laugh","lurk","nod","nom","nope","nya","pat","peck","poke","pout","run","salute","shake"]
+      commandNames: ["hug","kabedon","kiss","lappillow","laugh","lurk","nod","nom","nope","nya","pat","peck","poke","pout","run","salute","shake","kick2","shoot"]
     },
     {
       key: "Anime Moves",
       title: "⚡ ᴀɴɪᴍᴇ ᴍᴏᴠᴇs",
-      commandNames: ["shocked","shrug","sip","sleep","smile","smug","spin","stare","teehee","think","thumbsup","tickle","wag","wave","wink","yawn","yeet"]
+      commandNames: ["shocked","shrug","sip","sleep","smile","smug","spin","stare","teehee","think","thumbsup","tickle","wag","wave","wink","yawn","yeet","slap","tableflip"]
     },
     { key: "Canvas Tools", title: "🖼 ᴄᴀɴᴠᴀs ᴛᴏᴏʟs", categories: ["Canvas"] },
     { key: "Media Tools", title: "🛠️ ᴍᴇᴅɪᴀ ᴛᴏᴏʟs", categories: ["Media & Tools"] },
     { key: "Chat Privacy", title: "🔒 ᴄʜᴀᴛ ᴘʀɪᴠᴀᴄʏ", categories: ["Chat & Privacy"] },
-    { key: "Status Tools", title: "📱 sᴛᴀᴛᴜs ᴛᴏᴏʟs", categories: ["Status"] },
-    { key: "Owner Tools", title: "👑 ᴏᴡɴᴇʀ ᴛᴏᴏʟs", categories: ["Owner"] }
+    { key: "Status Tools", title: "📱 sᴛᴀᴛᴜs ᴛᴏᴏʟs", categories: ["Status", "Presence"] },
+    { key: "Owner Tools", title: "👑 ᴏᴡɴᴇʀ ᴛᴏᴏʟs", categories: ["Owner", "Bot Settings"] }
   ]
 });
