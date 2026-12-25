@@ -56,7 +56,7 @@ export default [
         return;
       }
       const self = new Set([ctx.sock.user?.id, ctx.sock.user?.lid].map(normalizeJid).filter(Boolean));
-      const changed = [].filter(command => ["ban","unban","ownerinfo","settings","setprefix","mode","public","private","restart","autoreact","reactmode","reactkeys","anticall","prvset","readreceipt"].includes(command.name));
+      const changed = [];
       const skipped = [];
       for (const target of targets) {
         if (self.has(target) || isOwnerNumber(ctx.config, target)) {
@@ -302,4 +302,4 @@ export default [
       await ctx.reply("✅ Read receipts set to " + value + ".");
     }
   }
-];
+].filter(command => ["ban","unban","ownerinfo","settings","setprefix","mode","public","private","restart","autoreact","reactmode","reactkeys","anticall","prvset","readreceipt"].includes(command.name));
