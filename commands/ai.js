@@ -2,6 +2,7 @@ import {
   extractApiText,
   requestApiJson,
   requestExternalJson,
+  requestNabeesJson,
   unicodeBox,
   withPoweredFooter
 } from "../lib/api-client.js";
@@ -65,27 +66,36 @@ function createOmegaCommand({ name, title, endpoint, params, paths, description 
 export async function requestSummary(prompt) {
   const source = String(prompt || "").trim();
   if (!source) throw new Error("The summary prompt is empty.");
-  const style = "Summarize clearly in about 180–300 words. Do not invent details. Use concise bullets and moderate spacing. Use single asterisks for WhatsApp bold.";
+
+  const style = "Summarize clearly in about 180–300 words. Avoid repeating facts. Use moderate spacing and WhatsApp bold with single asterisks only, never double asterisks. Use concise bullets and omit empty sections.";
+  const query = source + "\n\n" + style;
+
   try {
-    const payload = await requestApiJson("gptlogic", { q: source, prompt: style });
+    const payload = await requestNabeesJson("ai/gpt5-luna", { q: query });
     return extractApiText(payload);
   } catch {
-    const payload = await requestExternalJson(OMEGATECH + "/ai/Qwen-Claude-Haiku", {
-      message: source + "\n\n" + style,
-      model: "qwen"
-    });
-    return valueAt(payload, ["answer", "data.answer", "reply", "data.reply", "response"]) || extractApiText(payload);
+    try {
+      const payload = await requestExternalJson(OMEGATECH + "/ai/Qwen-Claude-Haiku", {
+        message: query,
+        model: "qwen"
+      });
+      return valueAt(payload, ["answer", "data.answer", "reply", "data.reply", "response"]) ||
+        extractApiText(payload);
+    } catch {
+      throw new Error("The summary service is temporarily unavailable. Please try again.");
+    }
   }
 }
 
 export default [
   createSimpleCommand({
     name: "ai",
-    aliases: ["claude"],
-    title: "🧠 AI ASSISTANT",
-    endpoint: "claude-haiku",
-    params: prompt => ({ q: prompt }),
-    description: "Ask the default Claude-powered AI assistant."
+    aliases: ["claude", "wormgpt", "benfei ai"],
+    title: "🧠 BENFEI TECH AI",
+    endpoint: "https://www.benfeitech.com/api/chat",
+    params: prompt => ({ prompt }),
+    external: true,
+    description: "Chat with the Benfei Tech AI assistant."
   }),
   createSimpleCommand({
     name: "ask",
@@ -106,7 +116,7 @@ export default [
       const style = styleParts.join("|").trim() || "be friendly and helpful";
       if (!question) throw new Error("Provide a question before the optional style.");
       if (style.length > 300) throw new Error("Keep the response style under 300 characters.");
-      const payload = await requestApiJson("gptlogic", { q: question, prompt: style });
+      const payload = await requestNabeesJson("ai/gpt5-luna", { q: question + "\n\nResponse style: " + style });
       await sendAnswer(ctx, "🧠 GPT", extractApiText(payload));
     }
   },
@@ -148,7 +158,7 @@ export default [
       const source = raw.slice(separator + 1).trim();
       const query = "Translate the following text into " + language +
         ". Return only the translation, with no explanation:\n\n" + source;
-      const payload = await requestApiJson("claude-haiku", { q: query });
+      const payload = await requestNabeesJson("ai/gpt5-luna", { q: query });
       await sendAnswer(ctx, "🌍 TRANSLATION · " + language.toUpperCase(), extractApiText(payload));
     }
   },
