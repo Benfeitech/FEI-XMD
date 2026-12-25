@@ -26,7 +26,7 @@
   </a>
 </p>
 
-**FEI XMD** is a free, modular WhatsApp bot developed and powered by **Benfei Tech**. It brings AI chat, AI media generation, social-media downloads, group activity tools, chat and privacy controls, status automation, news, games, anime information and other everyday utilities into WhatsApp.
+**FEI XMD** is a free, modular WhatsApp bot developed and powered by **Benfei Tech**. It brings AI chat, AI media generation, social-media downloads, group activity tools, chat and privacy controls, status automation, news, games, anime information, and 15 keyless general utilities for everyday productivity and development into WhatsApp.
 
 **Official Benfei Tech website:** [https://benfeitech.com](https://benfeitech.com)  
 **FEI XMD pairing portal:** [https://fei-xmd.benfeilab.com](https://fei-xmd.benfeilab.com)
@@ -51,10 +51,11 @@ The official product identity is **FEI XMD WhatsApp Bot | Official Pairing by Be
 
 ## What can FEI XMD do?
 
-FEI XMD has an expanded public command library organised into **18 menu sections**. Commands cover AI, media, downloads, group activity, chat privacy, presence, WhatsApp statuses, games and anime utilities. The public build also includes a number of commands that are grouped under the menu's **OTHER** heading when they do not belong to one of the named sections.
+FEI XMD has an expanded public command library organised into **19 menu sections**. Commands cover AI, media, downloads, group activity, chat privacy, presence, WhatsApp statuses, games and anime utilities. The public build also includes a number of commands that are grouped under the menu's **OTHER** heading when they do not belong to one of the named sections.
 
 - **AI Chat and Meta AI:** use the existing chat providers plus GPT/Nabees model shortcuts, DeepSeek variants, Nova, Bible AI, Quran AI, Gemini and AI-detection tools. Meta AI group membership controls are available through owner commands.
 - **AI Media:** generate images and Sora videos, convert text to speech, and transcribe replied-to WhatsApp voice notes with `.vn2text` (requires a configured transcription provider).
+- **General Utilities:** calculate ages and countdowns, convert units and time zones, generate secure passwords and UUIDs, validate/format JSON, encode/decode Base64 and binary, resolve DNS records, analyse text, create SHA hashes, reverse/change text case, and inspect URLs. These 15 utilities need no API keys or third-party accounts; only `.dns` performs a normal DNS lookup.
 - **News Desk:** retrieve current headlines from configured Nigerian and international news feeds.
 - **Group Tools and Activity:** manage group settings and members, use online-member presence lookup, inspect group activity, generate group summaries, view activity rankings and play the multiplayer Word Chain game with `.wcg` or `.wrg`.
 - **Downloads:** request supported public media from Facebook, Instagram, TikTok, X/Twitter and YouTube, including the additional TikTok download shortcut.
@@ -70,6 +71,7 @@ FEI XMD has an expanded public command library organised into **18 menu sections
 | Menu section | Available commands |
 | --- | --- |
 | General | menu, help, ping, alive, owner, support, time, date, version, jid, whoami, vcf, gitclone |
+| General Utilities | age, countdown, unit, timezone, password, uuid, json, base64, dns, textstats, hash, reverse, case, binary, urlparse |
 | AI Chat | ai, ask, gpt, chatgpt, mathgpt, deepseek, deepseek3, deepseekflash, gpt6, nova, gemini2, bibleai, quranai, aidetect, translate, summarize, fable5, qwen, deepseek2, addmeta, removemeta |
 | AI Media | sora, flux, fluxpro, pollination, tts, tts2, tts3, tts4, tts5, vn2text |
 | News Desk | news, aljazeera, cnn, bbc, guardian, npr, nytimes, foxnews, skynews, dw, punchnews |
@@ -89,6 +91,21 @@ FEI XMD has an expanded public command library organised into **18 menu sections
 | Owner Tools | runtime, ban, unban, ownerinfo, settings, setprefix, mode, public, private, restart, autoreact, reactmode, reactkeys, anticall, prvset, readreceipt, groups, vvt |
 
 The Channel menu section is intentionally not included. The bot configuration retains the official Benfei Tech newsletter name and newsletter JID as branding metadata only. Mini's custom-command pack, Canvas Tools pack and channel-management commands are also intentionally excluded from this public repository.
+
+### General Utilities — no API keys required
+
+The General Utilities menu contains 15 commands that run locally using Node.js built-ins. They do not need API keys, third-party accounts, or additional npm packages. DNS records are queried through the host's configured DNS resolver; the other utilities process the supplied input locally.
+
+Examples:
+
+- `.age 2000-05-21` — calculate an age.
+- `.countdown 2027-01-01` — count down to a date.
+- `.unit 10 km to mi` — convert measurements.
+- `.timezone Europe/London` — show the time in a time zone.
+- `.password 24` and `.uuid` — generate secure values locally.
+- `.json format {\"name\":\"FEI\"}` and `.base64 encode Hello` — process structured or encoded text.
+- `.dns example.com` and `.urlparse https://example.com/path` — inspect DNS records or parse a URL.
+- `.textstats`, `.hash`, `.reverse`, `.case` and `.binary` — analyse or transform text.
 
 ## Official FEI XMD pairing website
 
