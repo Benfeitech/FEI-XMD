@@ -9,6 +9,7 @@ import { buildMenu } from "../lib/menu.js";
 
 const expectedTitles = [
   "🏠 ɢᴇɴᴇʀᴀʟ",
+  "🧰 ᴜᴛɪʟɪᴛɪᴇs",
   "🧠 ᴀɪ ᴄʜᴀᴛ",
   "🎨 ᴀɪ ᴍᴇᴅɪᴀ",
   "📰 ɴᴇᴡs ᴅᴇsᴋ",
@@ -33,6 +34,7 @@ test("all selected public commands are loaded without collisions", async () => {
   const count = category => commands.filter(command => command.category === category).length;
 
   assert.ok(count("General") >= 11, "missing baseline General commands");
+  assert.equal(count("Utilities"), 15, "the public Utilities menu must contain exactly 15 new commands");
   assert.ok(count("AI & Chat") >= 11, "missing baseline AI & Chat commands");
   assert.ok(count("AI Media") >= 8, "missing baseline AI Media commands");
   assert.ok(count("News") >= 11, "missing baseline News commands");
@@ -55,6 +57,7 @@ test("all selected public commands are loaded without collisions", async () => {
 
   for (const name of [
     "menu", "help", "ping", "alive", "owner", "support", "time", "date", "version", "jid", "whoami",
+    "age", "countdown", "unit", "timezone", "password", "uuid", "json", "base64", "dns", "textstats", "hash", "reverse", "case", "binary", "urlparse",
     "ai", "ask", "gpt", "chatgpt", "mathgpt", "deepseek", "translate", "summarize", "fable5", "qwen", "deepseek2", "wormgpt",
     "sora", "flux", "pollination", "tts", "tts2", "tts3", "tts4", "tts5",
     "news", "aljazeera", "cnn", "bbc", "guardian", "npr", "nytimes", "foxnews", "skynews", "dw", "punchnews",
@@ -103,11 +106,11 @@ test("all 18 section titles appear in the reference order with no Channel sectio
   const menu = buildMenu({ commands, config, theme });
   const positions = expectedTitles.map(title => menu.indexOf(title));
 
-  assert.equal(theme.sections.length, 18);
+  assert.equal(theme.sections.length, 19);
   assert.ok(positions.every(position => position >= 0));
   assert.ok(positions.every((position, index) => index === 0 || positions[index - 1] < position));
   assert.equal(menu.includes("📢 ᴄʜᴀɴɴᴇʟ"), false);
-  for (const command of ["news", "groupinfo", "aio", "trivia", "joke", "anime", "waifu2", "wave", "wndwqute", "lyrics", "privacy", "statusdraft", "runtime"]) {
+  for (const command of ["age", "countdown", "unit", "timezone", "password", "uuid", "json", "base64", "dns", "textstats", "hash", "reverse", "case", "binary", "urlparse", "news", "groupinfo", "aio", "trivia", "joke", "anime", "waifu2", "wave", "wndwqute", "lyrics", "privacy", "statusdraft", "runtime"]) {
     assert.ok(menu.includes(config.prefix + command), "menu does not display " + command);
   }
 });
