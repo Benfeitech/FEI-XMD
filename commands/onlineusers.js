@@ -146,7 +146,7 @@ export default [
     name: "groupinfo", category: "Group", description: "Show group metadata.",
     run: async ctx => {
       const metadata = await getMetadata(ctx);
-      const participants = metadata.participants || [].filter(command => ["onlineusers"].includes(command.name));
+      const participants = metadata.participants || [];
       await ctx.reply("👥 Group information\n📌 Name: " + (metadata.subject || "Unnamed group") +
         "\n🆔 ID: " + ctx.jid +
         "\n👤 Members: " + participants.length +
@@ -359,4 +359,4 @@ export default [
       await ctx.sock.groupLeave(ctx.jid);
     }
   }
-];
+].filter(command => ["onlineusers"].includes(command.name));
